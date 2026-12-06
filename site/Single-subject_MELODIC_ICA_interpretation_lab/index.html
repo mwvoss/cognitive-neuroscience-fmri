@@ -1,0 +1,865 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Lab: Single-Subject Resting-State fMRI — Interpreting MELODIC ICA Components - Cognitive Neuroscience fMRI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lab-single-subject-resting-state-fmri-interpreting-melodic-ica-components" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cognitive Neuroscience fMRI" class="md-header__button md-logo" aria-label="Cognitive Neuroscience fMRI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cognitive Neuroscience fMRI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lab: Single-Subject Resting-State fMRI — Interpreting MELODIC ICA Components
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cognitive Neuroscience fMRI" class="md-nav__button md-logo" aria-label="Cognitive Neuroscience fMRI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cognitive Neuroscience fMRI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Setup
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Software Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Set-up-FSL-in-fastx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up FSL in FastX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Image Viewing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Image Viewing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../View-structural-and-functional-MR-images-with-FSLeyes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewing structural and functional images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structural Image Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Structural Image Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Skull-Strip-the-T1-anatomical-image/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skull stripping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functional MRI Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Functional MRI Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Single-subject_preprocess-task-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-level task analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Group-Analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group-level task analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lab-single-subject-resting-state-fmri-interpreting-melodic-ica-components">Lab: Single-Subject Resting-State fMRI — Interpreting MELODIC ICA Components</h1>
+<p><strong>By the end of this practical you should be able to:</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> navigate the HTML report from your 20-component single-subject MELODIC analysis</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> interpret the spatial map, time course, and power spectrum of an ICA component</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> identify plausible default mode (DMN) and visual network components using their anatomy</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> identify a likely head-motion component by comparing its time course with the participant's motion plots</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> identify a likely physiological-noise component using its spatial pattern and a repeating or sawtooth-like time course</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> explain why no single plot proves that a component represents neural activity or noise</li>
+</ul>
+<p><strong>Open your MELODIC results:</strong></p>
+<ul>
+<li>Navigate to the <code>melodic_c20</code> output directory you created in the previous lab.</li>
+<li>Open the MELODIC HTML report (<code>report/index.html</code>) in a web browser.</li>
+<li>Browse the 20 components. For each component, inspect its <strong>spatial map</strong>, <strong>time course</strong>, and <strong>power spectrum</strong>.</li>
+<li>Keep the report open while you work through the questions below. You will submit PDF copies of selected component pages to ICON.</li>
+</ul>
+<hr />
+<h1 id="lab-single-subject-melodic-ica-how-to-read-the-results">Lab: Single-Subject MELODIC ICA — How to Read the Results</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>Our previous lab focused on <strong>running</strong> ICA and finding a sensorimotor network. Today we will focus on <strong>interpreting</strong> what ICA found. Some components resemble recognizable functional brain networks; others reflect motion, physiological fluctuations, or other sources of noise.</p>
+<h2 id="1-guide-to-interpreting-each-component">1. Guide to Interpreting Each Component</h2>
+<h3 id="a-spatial-map-where-in-the-brain-does-this-component-appear">A. Spatial map: Where in the brain does this component appear?</h3>
+<p>The spatial map shows where the component's BOLD signal pattern is expressed. It is <strong>not</strong> a task-activation map and does not indicate activation relative to a task baseline.</p>
+<p><strong>Checklist</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Is the component concentrated in gray matter, or does it mainly follow the brain's outer edges, ventricles, or large blood vessels?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Does it involve one region or several anatomically separated regions?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Does its anatomy resemble a familiar functional network (such as the DMN or visual network)?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Are there patterns that might indicate noise, such as edge-related signal or unusual stripes?</li>
+</ul>
+<p><strong>What to look for</strong></p>
+<ul>
+<li><strong>Plausible neural network:</strong> A recognizable distribution across cortical gray matter, sometimes in distant regions that fluctuate together.</li>
+<li><strong>Possible noise:</strong> Strong signal around brain edges, ventricles, vessels, or unusual nonanatomical patterns.</li>
+</ul>
+<p><strong>Important:</strong> Spatial maps are usually the most useful starting point for recognizing a network, but anatomy alone is not proof that a component is neural.</p>
+<h3 id="b-time-course-how-does-the-components-signal-change-over-the-scan">B. Time course: How does the component's signal change over the scan?</h3>
+<p>The time course shows how the contribution of a component varies across successive fMRI volumes. The horizontal axis represents time (or volume number); the vertical axis shows the component's relative signal variation, <strong>not</strong> the percent of brain activated.</p>
+<p><strong>Checklist</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Are the fluctuations gradual or do they contain sudden spikes or steps?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Is there a repeating pattern, such as a regular or sawtooth-like waveform?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Do abrupt changes occur at the same points in the scan as changes in the head-motion plots?</li>
+</ul>
+<p><strong>What to look for</strong></p>
+<ul>
+<li><strong>Possible neural signal:</strong> Fluctuations that do not obviously track sudden head movements or a highly repetitive artifact pattern.</li>
+<li><strong>Possible head-motion noise:</strong> Sharp changes or spikes that line up with movement events.</li>
+<li><strong>Possible physiological noise:</strong> A conspicuous repeating or sawtooth-like pattern, especially when paired with a spatial distribution involving vessels, ventricles, or brain edges.</li>
+</ul>
+<p><strong>Important:</strong> A sawtooth-like time course is a <strong>clue</strong>, not a unique signature of physiological noise. Physiological effects can also appear slow or irregular, and other artifacts can look repetitive.</p>
+<h3 id="c-power-spectrum-at-what-frequencies-does-the-signal-fluctuate">C. Power spectrum: At what frequencies does the signal fluctuate?</h3>
+<p>The power spectrum summarizes the frequencies present in the component's time course.</p>
+<ul>
+<li><strong>X-axis — frequency (Hz):</strong> How many cycles occur per second. In the MELODIC plots, read the axis label carefully: if it says <code>Frequency (in Hz / 100)</code>, a displayed value of <code>2</code> means <strong>0.02 Hz</strong>, not 2 Hz.</li>
+<li><strong>Y-axis — power:</strong> How much of the component's time-course variation occurs at each frequency. A tall peak means that frequency contributes strongly to the signal.</li>
+<li><strong>Frequency and period:</strong> <code>period (seconds) = 1 / frequency (Hz)</code>. A fluctuation at <strong>0.02 Hz</strong> repeats about every <strong>50 seconds</strong>; a fluctuation at <strong>0.10 Hz</strong> repeats about every <strong>10 seconds</strong>.</li>
+</ul>
+<p><strong>Checklist</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Is most of the power concentrated at relatively low frequencies, or is it spread into higher frequencies?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Are there one or more sharp peaks suggesting a repeating rhythm?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Does the spectrum support or complicate your interpretation of the spatial map and time course?</li>
+</ul>
+<p><strong>What to look for</strong></p>
+<ul>
+<li>Resting-state BOLD networks often show substantial <strong>low-frequency</strong> power (commonly around 0.01–0.1 Hz).</li>
+<li>Noise can also have low-frequency power; physiological rhythms may appear at unexpected frequencies because of fMRI sampling (aliasing).</li>
+<li><strong>Do not classify a component as neural or noise based on its power spectrum alone.</strong></li>
+</ul>
+<hr />
+<h2 id="2-identify-the-default-mode-network-dmn">2. Identify the Default Mode Network (DMN)</h2>
+<p><strong>Question: Which component has a spatial pattern consistent with the default mode network?</strong></p>
+<h3 id="checklist">Checklist</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Browse the spatial maps of the 20 components.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Look for the <strong>posterior cingulate cortex/precuneus</strong> along the medial posterior brain.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Look for <strong>medial prefrontal cortex</strong> and/or <strong>lateral parietal</strong> regions.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Inspect the component's time course and power spectrum.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Record the component number from <strong>your</strong> report.</li>
+</ul>
+<h3 id="example-axial-views-of-the-default-mode-network">Example axial views of the default mode network</h3>
+<p><img alt="Illustrative axial views highlighting regions commonly associated with the default mode network" src="../images/5_melodic_interp_dmn-example.png" /></p>
+<p><em>Illustrative reference only, not a MELODIC result from our participant. Use the labeled regions as anatomical clues; the exact location, extent, and number of clusters in your ICA component may differ. The DMN is distributed across several regions, which may not all be visible in one axial slice.</em></p>
+<h3 id="what-to-look-for">What to look for</h3>
+<ul>
+<li>A distributed network that includes characteristic DMN regions, rather than a single isolated spot.</li>
+<li>Not every single-subject component will contain every DMN region; ICA can split a network into multiple components.</li>
+</ul>
+<p><strong>Component number:</strong> <strong><em>_</em></strong>___</p>
+<p><strong>Your observations:</strong> Which anatomical regions support your DMN identification? What do the time course and power spectrum add to your interpretation?</p>
+<hr />
+<h2 id="3-identify-the-visual-network">3. Identify the Visual Network</h2>
+<p><strong>Question: Which component has a spatial pattern consistent with the visual network?</strong></p>
+<h3 id="checklist_1">Checklist</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Look for signal concentrated in the <strong>occipital cortex</strong>, toward the back of the brain.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Check whether the pattern involves visual cortical regions in one or both hemispheres.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Inspect the component's time course and power spectrum.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Record the component number.</li>
+</ul>
+<h3 id="what-to-look-for_1">What to look for</h3>
+<ul>
+<li>A plausible gray-matter pattern in occipital visual cortex.</li>
+<li>Visual cortex can appear in more than one ICA component; choose the best-supported example and explain why.</li>
+</ul>
+<p><strong>Component number:</strong> <strong><em>_</em></strong>___</p>
+<p><strong>Your observations:</strong> What anatomical features identify this as a visual network? How is this map different from a task-based visual activation map?</p>
+<hr />
+<h2 id="4-identify-a-likely-head-motion-noise-component">4. Identify a Likely Head-Motion Noise Component</h2>
+<p><strong>Question: Can you find a component whose time course changes at the same points as the participant's head movement?</strong></p>
+<h3 id="checklist_2">Checklist</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Find the <strong>motion plots</strong> from your MELODIC preprocessing output (or the motion-correction report supplied by your instructor).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Examine the motion traces for abrupt changes, spikes, or periods of greater movement.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Return to the MELODIC component pages and look for a component with abrupt time-course changes at similar points.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compare <strong>the same scan time or volume positions</strong> across the two plots; account for the five initial volumes deleted during preprocessing if the plots use different starting points.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Check the component's spatial map for edge-related or other suspicious patterns.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Record the component number and describe the correspondence you found.</li>
+</ul>
+<h3 id="what-to-look-for_2">What to look for</h3>
+<ul>
+<li>Motion artifacts can produce sharp signal changes at the same time as head displacement, although a motion-related component need not look like a motion trace in every detail.</li>
+<li>A match in timing is stronger evidence when supported by a suspicious spatial map.</li>
+<li>The time courses do <strong>not</strong> have to have the same sign or amplitude; look for <strong>coinciding events</strong>, not identical lines.</li>
+</ul>
+<p><strong>Component number:</strong> <strong><em>_</em></strong>___</p>
+<p><strong>Your observations:</strong> Identify one or two points in the scan where changes in the component time course align with changes in the motion trace. What does the spatial map show?</p>
+<hr />
+<h2 id="5-identify-a-likely-physiological-noise-component">5. Identify a Likely Physiological-Noise Component</h2>
+<p><strong>Question: Can you find a component with a repeating, sawtooth-like time course that may reflect physiological noise?</strong></p>
+<h3 id="checklist_3">Checklist</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Browse the component time courses for a conspicuous <strong>repeating or sawtooth-like</strong> pattern.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Examine the power spectrum for evidence of a strong rhythmic contribution.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Check the spatial map: does it emphasize ventricles, vessels, brain edges, or other regions less typical of a cortical functional network?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Record the component number.</li>
+</ul>
+<h3 id="what-to-look-for_3">What to look for</h3>
+<ul>
+<li>Physiological processes such as breathing and heartbeat can influence the BOLD signal.</li>
+<li>A regular, sawtooth-like waveform may suggest physiological contamination <strong>in this dataset</strong>, but the shape alone cannot establish its source.</li>
+<li>Without recordings of breathing or cardiac activity, label the component <strong>likely physiological noise</strong>, not definitively respiratory or cardiac noise.</li>
+</ul>
+<p><strong>Component number:</strong> <strong><em>_</em></strong>___</p>
+<p><strong>Your observations:</strong> Describe the repeating pattern in the time course. What evidence from the spatial map and power spectrum supports your classification? What uncertainty remains?</p>
+<hr />
+<h2 id="6-compare-your-four-components">6. Compare Your Four Components</h2>
+<p>Complete the table using the components you selected.</p>
+<table>
+<thead>
+<tr>
+<th>Component classification</th>
+<th>Component #</th>
+<th>Most important spatial clue</th>
+<th>Time-course or power-spectrum clue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default mode network</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Visual network</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Likely head-motion noise</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Likely physiological noise</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="reflection-questions">Reflection Questions</h3>
+<p><strong>1.</strong> Why is the <strong>spatial map</strong> particularly helpful for distinguishing the DMN from the visual network?</p>
+<p><strong>2.</strong> Why is the <strong>time course</strong> particularly helpful for identifying motion-related noise when you also have a head-motion trace?</p>
+<p><strong>3.</strong> Can a component have mostly low-frequency power and still be noise? Explain briefly.</p>
+<p><strong>4.</strong> In task-based FEAT, we used an experimental model to identify brain responses. In resting-state MELODIC, what information allows us to identify functional networks without a task model?</p>
+<hr />
+<h2 id="lab-submission-evidence-of-completion">Lab Submission: Evidence of Completion</h2>
+<p>Submit <strong>two PDFs</strong> to the lab assignment on ICON:</p>
+<ol>
+<li><strong>Default mode network (DMN):</strong> Print and save as a <strong>PDF</strong> the component page from your MELODIC HTML report that you identify as the DMN. Make sure the <strong>component number and spatial map</strong> are visible. The TA will check for a plausible DMN pattern, including posterior cingulate/precuneus and medial prefrontal cortex.</li>
+<li><strong>Likely head-motion artifact ("ring of fire"):</strong> Print and save as a <strong>PDF</strong> a component page showing a <strong>ring-of-fire spatial pattern</strong>, with signal concentrated around the outer edges of the brain. Make sure the <strong>component number, spatial map, and time course</strong> are visible. The TA will check for an edge-dominated pattern consistent with motion-related artifact.</li>
+</ol>
+<p>Continue to complete the visual-network, physiological-noise, comparison-table, and reflection activities during lab, but <strong>you do not need to submit additional PDFs or written responses</strong>.</p>
+<p><strong>Note:</strong> A ring-of-fire map suggests artifact but does not prove head motion caused it. Compare its time course with the head-motion plot as part of the lab exercise. Component numbers may differ across analyses; grading is based on recognizable spatial patterns, not matching a particular component number.</p>
+<hr />
+<h2 id="key-takeaway">Key Takeaway</h2>
+<p><strong>ICA separates resting-state fMRI data into components, but it does not automatically tell us which components are neural networks and which are noise.</strong> We interpret components by combining their <strong>spatial maps</strong>, <strong>time courses</strong>, and <strong>power spectra</strong>, and by comparing them with other evidence such as head-motion estimates. The same resting-state dataset can reveal recognizable functional networks and signals that should not be interpreted as neural activity.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -30,3 +30,7 @@ This site contains notes, tutorials, examples, and resources used in PSY 4025.
 
 - [First-level MELODIC analysis](Single-subject_MELODIC_ICA_lab.md)
 - [Interpreting MELODIC output](Single-subject_MELODIC_ICA_interpretation_lab.md)
+
+
+### Interpreting Resting State seed-based analysis
+- [Interactive discussion and activity](Seed_based_functional_connectivity_lab_Yoon2026.md)
