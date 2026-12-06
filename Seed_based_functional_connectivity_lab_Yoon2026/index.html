@@ -1,0 +1,1275 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Lab: Resting-State fMRI — Seed-Based Functional Connectivity with Neurosynth - Cognitive Neuroscience fMRI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lab-resting-state-fmri-seed-based-functional-connectivity-with-neurosynth" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Cognitive Neuroscience fMRI" class="md-header__button md-logo" aria-label="Cognitive Neuroscience fMRI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cognitive Neuroscience fMRI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lab: Resting-State fMRI — Seed-Based Functional Connectivity with Neurosynth
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Cognitive Neuroscience fMRI" class="md-nav__button md-logo" aria-label="Cognitive Neuroscience fMRI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Cognitive Neuroscience fMRI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Setup
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Software Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Set-up-FSL-in-fastx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up FSL in FastX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Image Viewing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Image Viewing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../View-structural-and-functional-MR-images-with-FSLeyes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewing structural and functional images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structural Image Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Structural Image Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Skull-Strip-the-T1-anatomical-image/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skull stripping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functional MRI Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Functional MRI Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Single-subject_preprocess-task-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-level task analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Group-Analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group-level task analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-from-the-paper-to-a-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. From the Paper to a Prediction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. From the Paper to a Prediction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-locate-the-seed-regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Locate the seed regions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-make-a-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Make a prediction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-download-a-resting-state-functional-connectivity-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Download a Resting-State Functional Connectivity Map
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Download a Resting-State Functional Connectivity Map">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-view-and-compare-connectivity-maps-in-fsleyes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. View and Compare Connectivity Maps in FSLeyes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. View and Compare Connectivity Maps in FSLeyes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-load-your-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Load your map
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-describe-the-spatial-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Describe the spatial pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-compare-across-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Compare across groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-quantify-connectivity-with-primary-motor-cortex-m1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Quantify Connectivity with Primary Motor Cortex (M1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Quantify Connectivity with Primary Motor Cortex (M1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-target-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Target coordinates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-extract-connectivity-values-in-fsleyes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Extract connectivity values in FSLeyes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-shared-class-data-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Shared class data table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-interpret-the-class-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Interpret the Class Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Interpret the Class Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-compare-with-figure-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Compare with Figure 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-extend-the-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Extend the analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-reflection-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Reflection Questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lab-submission-evidence-of-completion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab Submission: Evidence of Completion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaway
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lab-resting-state-fmri-seed-based-functional-connectivity-with-neurosynth">Lab: Resting-State fMRI — Seed-Based Functional Connectivity with Neurosynth</h1>
+<p><strong>By the end of this practical you should be able to:</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> identify regions of interest (ROIs) using MNI coordinates reported in a research paper</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> download resting-state functional connectivity maps from Neurosynth and view them in FSLeyes</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> compare connectivity patterns across seed regions using a common display scale</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> extract connectivity values at predefined motor cortex coordinates</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> evaluate whether independent resting-state data support predictions from a published study</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> explain how seed-based functional connectivity differs from ICA</li>
+</ul>
+<p><strong>Before you begin:</strong></p>
+<ul>
+<li>Open Yoon, Jung, &amp; Dilks (2026), <a href="https://doi.org/10.1093/cercor/bhag050">Dissociable systems for visually guided navigation versus reaching and grasping in human parietal cortex</a>.</li>
+<li>Open <a href="https://www.neurosynth.org/">Neurosynth</a> and FSLeyes.</li>
+<li>Locate the shared class data table provided by your instructor.</li>
+<li>Your group will be assigned one of the following tasks.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Seed maps</th>
+<th>M1 targets</th>
+<th style="text-align: right;">Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Left and right SPL</td>
+<td>Bilateral arm and leg</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Left and right SPOC</td>
+<td>Bilateral arm and leg</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>All four seeds</td>
+<td>Bilateral hand and foot</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>Groups 1 and 2 will also lead the whole-brain map comparison; Group 3 will lead the somatotopic extension. Share the four downloaded maps so no group needs to download them twice.</p>
+<hr />
+<h2 id="1-from-the-paper-to-a-prediction">1. From the Paper to a Prediction</h2>
+<p>In our previous lab, we used MELODIC ICA to identify networks of brain regions with shared patterns of BOLD signal fluctuation. Today we will start with specific brain regions and ask which other regions have BOLD signals that fluctuate with them.</p>
+<p>This is called <strong>seed-based functional connectivity</strong>. The seed is a predefined region of interest (ROI). A typical seed-based analysis correlates the seed's BOLD time course with the time course at each voxel in the brain. The resulting map describes the spatial distribution of these relationships.</p>
+<p>We will investigate the <strong>superior parietal lobule (SPL)</strong> and <strong>superior parieto-occipital cortex (SPOC)</strong> using independent resting-state data available through Neurosynth.</p>
+<h3 id="a-locate-the-seed-regions">A. Locate the seed regions</h3>
+<p><strong>Checklist</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Find the mean MNI coordinates for left and right SPL and SPOC in the caption of <strong>Figure 2 (p. 4)</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Read the Data analysis section (pp. 3–4). Which task contrasts defined SPL and SPOC? Why did the authors use separate halves of the task data to define ROIs and estimate responses?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Record the coordinates and identify the source (table, figure, or page).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> If a coordinate is not reported, ask your instructor rather than assuming that the opposite hemisphere is an exact mirror image.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Seed region</th>
+<th>MNI X</th>
+<th>MNI Y</th>
+<th>MNI Z</th>
+<th>Source in paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left SPL</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Right SPL</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Left SPOC</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Right SPOC</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="b-make-a-prediction">B. Make a prediction</h3>
+<p><strong>Question: Based on the paper, how do you expect SPL and SPOC to differ in their functional connectivity with primary motor cortex?</strong></p>
+<p>Examine <strong>Figure 4</strong> (task responses) and <strong>Figure 6</strong> (resting-state connectivity). What is the double dissociation in each figure? Before looking at the maps, predict the relative connectivity with arm and leg M1 for each seed. Does the paper predict a difference between hemispheres? Hand and foot are an exploratory extension, motivated by the Discussion (pp. 7–8), rather than separate targets tested in the paper.</p>
+<p><strong>Your prediction:</strong> <strong><em>_</em></strong>___</p>
+<p><strong>Evidence from the paper that supports your prediction:</strong> <strong><em>_</em></strong>___</p>
+<hr />
+<h2 id="2-download-a-resting-state-functional-connectivity-map">2. Download a Resting-State Functional Connectivity Map</h2>
+<p>Neurosynth provides several types of information about a brain location. For this lab, we want the <strong>resting-state functional connectivity map</strong>, not the meta-analytic coactivation map or a map of studies reporting activation near the coordinate.</p>
+<h3 id="checklist">Checklist</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Go to <a href="https://www.neurosynth.org/locations/">Neurosynth Locations</a>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Enter the X, Y, and Z coordinates for your assigned seed region. Alternatively, use the location URL format illustrated by <a href="https://www.neurosynth.org/locations/-22_-84_34_6/">this example</a>. Replace the three coordinates with the nearest even-millimeter coordinates on the 2-mm grid (for example, -21.4, -84.7, 34.3 becomes -22, -84, 34). Record the actual location returned by Neurosynth; verify it against the paper and template.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Find the resting-state functional connectivity map for that location.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Download the NIfTI image (<code>.nii</code> or <code>.nii.gz</code>), rather than a screenshot of the map.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Save it with a descriptive name, such as <code>L_SPL_FC.nii.gz</code> (preserve the original file extension).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Record the map's statistic or units if documented, and the seed definition if available. If the units are not documented, record them as unknown.</li>
+</ul>
+<p><strong>Assigned seeds and actual Neurosynth coordinates:</strong> <strong><em>_</em></strong>___</p>
+<p><strong>Map units/statistic:</strong> <strong><em>_</em></strong>___</p>
+<p><strong>Important:</strong> The radius used in the Neurosynth location search identifies nearby reported activation foci. Do not assume that it also defines the resting-state connectivity seed. These maps are precomputed from independent data; we are not calculating correlations from our own participant's time series today.</p>
+<hr />
+<h2 id="3-view-and-compare-connectivity-maps-in-fsleyes">3. View and Compare Connectivity Maps in FSLeyes</h2>
+<h3 id="a-load-your-map">A. Load your map</h3>
+<p><strong>Checklist</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Open FSLeyes and load the MNI152 standard-space anatomical template (for example, using <strong>File &gt; Add standard</strong>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add your downloaded connectivity image using <strong>File &gt; Add overlay</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Select the connectivity image in the overlay list.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Navigate to your seed's MNI coordinates using the world-location fields (millimeters), not the voxel-location fields.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Check that the crosshairs are in the expected anatomical region.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Use the axial, sagittal, and coronal views to explore the map.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Use the display range, color map, and clipping threshold agreed upon by the class. Use the same settings for all four maps, assuming their units are comparable.</li>
+</ul>
+<h3 id="b-describe-the-spatial-pattern">B. Describe the spatial pattern</h3>
+<p><strong>What to look for</strong></p>
+<ul>
+<li>Connectivity with nearby and distant parietal regions.</li>
+<li>Connectivity with frontal and sensorimotor regions.</li>
+<li>Connectivity with occipital or visual regions.</li>
+<li>Whether the pattern is predominantly in the same hemisphere or distributed across both hemispheres.</li>
+</ul>
+<p><strong>Your observations:</strong> Which anatomical regions show prominent positive connectivity with your seed? Which regions are less prominent?</p>
+<h3 id="c-compare-across-groups">C. Compare across groups</h3>
+<p>Groups 1 and 2: compare the left and right maps for your region and share them with Group 3. Load or view the four maps using the same display settings. Toggle overlays on and off at the same anatomical location to compare them.</p>
+<table>
+<thead>
+<tr>
+<th>Seed</th>
+<th>Prominent connected regions</th>
+<th>Same hemisphere or bilateral?</th>
+<th>Distinctive features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left SPL</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Right SPL</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Left SPOC</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Right SPOC</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question:</strong> What features of the maps are shared by SPL and SPOC, and what features distinguish them? Are these patterns consistent with the paper?</p>
+<p><strong>Important:</strong> These are connectivity maps, not task-activation maps. A stronger positive value indicates a stronger positive relationship between BOLD signals (assuming a correlation-based statistic), not greater activation during a movement or evidence of a direct anatomical connection.</p>
+<hr />
+<h2 id="4-quantify-connectivity-with-primary-motor-cortex-m1">4. Quantify Connectivity with Primary Motor Cortex (M1)</h2>
+<p>Examine <strong>Figure 3 (p. 5)</strong>. The authors used a motor localizer in which participants lifted their left or right arm or leg to define individual motor ROIs. We will instead use fixed standard-space coordinates. Primary motor cortex is organized somatotopically: different portions of the precentral gyrus and paracentral lobule are associated with different body representations. We will use this organization to define a common set of target locations for all four seed maps.</p>
+<h3 id="a-target-coordinates">A. Target coordinates</h3>
+<table>
+<thead>
+<tr>
+<th>M1 representation</th>
+<th>Left hemisphere (X, Y, Z)</th>
+<th>Right hemisphere (X, Y, Z)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arm</td>
+<td>-28, -24, 62</td>
+<td>28, -24, 62</td>
+</tr>
+<tr>
+<td>Hand</td>
+<td>-38, -24, 56</td>
+<td>38, -24, 56</td>
+</tr>
+<tr>
+<td>Leg</td>
+<td>-12, -28, 70</td>
+<td>12, -28, 70</td>
+</tr>
+<tr>
+<td>Foot</td>
+<td>-8, -30, 72</td>
+<td>8, -30, 72</td>
+</tr>
+</tbody>
+</table>
+<p><em>These are approximate teaching landmarks in MNI152 space, not validated functional localizer peaks or necessarily the ROIs used in the paper. The leg and foot locations are particularly close together. Inspect their anatomy and consider the limitations of distinguishing them at the resolution of the maps.</em></p>
+<h3 id="b-extract-connectivity-values-in-fsleyes">B. Extract connectivity values in FSLeyes</h3>
+<p><strong>Question: Does your seed show stronger connectivity with some body representations than others?</strong></p>
+<p><strong>Checklist</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Select your seed's connectivity overlay in the overlay list.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Enter the world coordinates for the first M1 target in the location panel.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Check the crosshairs against the anatomical template.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Read the image value at that location for the <strong>connectivity overlay</strong>, not the anatomical template.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Record the signed value, including negative or zero values. A voxel hidden by the display threshold may still have a nonzero value.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Repeat for the four target locations assigned to your group, keeping the same seed overlay selected. Then repeat for each assigned seed map.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Enter your values in the assigned cells of the shared class table. Use NA for unavailable or out-of-coverage values, not zero.</li>
+</ul>
+<h3 id="c-shared-class-data-table">C. Shared class data table</h3>
+<p>Groups 1 and 2 complete the arm and leg rows for their respective seed columns. Group 3 completes the hand and foot rows for all four columns. Together we will construct a <strong>seed-to-target connectivity matrix</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Target ROI</th>
+<th style="text-align: right;">Left SPL</th>
+<th style="text-align: right;">Right SPL</th>
+<th style="text-align: right;">Left SPOC</th>
+<th style="text-align: right;">Right SPOC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left M1 — arm</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Left M1 — hand</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Left M1 — leg</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Left M1 — foot</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Right M1 — arm</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Right M1 — hand</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Right M1 — leg</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Right M1 — foot</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Map units/statistic:</strong> <strong><em>_</em></strong>___</p>
+<p>If the shared table uses conditional formatting, use a common color scale across all four columns to visualize the pattern of connectivity. If values include both positive and negative correlations, use a diverging scale centered at zero.</p>
+<hr />
+<h2 id="5-interpret-the-class-results">5. Interpret the Class Results</h2>
+<h3 id="a-compare-with-figure-6">A. Compare with Figure 6</h3>
+<p>Calculate the mean of the four arm values for SPL (two seeds × two target hemispheres), then the mean of the four leg values. Repeat for SPOC. Do not substitute zeros for missing values; report how many values contributed.</p>
+<table>
+<thead>
+<tr>
+<th>Seed region</th>
+<th style="text-align: right;">Mean arm FC</th>
+<th style="text-align: right;">Mean leg FC</th>
+<th style="text-align: right;">Leg minus arm FC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPL</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>SPOC</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Plot the four means as grouped bars, following the layout of Figure 6 (no error bars, because we do not have participant-level data).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Does the leg-minus-arm difference reverse sign between SPL and SPOC?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compare this pattern with Figure 6, not the absolute magnitudes.</li>
+</ul>
+<h3 id="b-extend-the-analysis">B. Extend the analysis</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compare SPL and SPOC for each M1 target in the same hemisphere.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compare arm and hand connectivity with leg and foot connectivity within each seed map.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Compare connectivity with targets in the same versus opposite hemisphere as the seed.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Return to your original prediction and the findings in the paper.</li>
+</ul>
+<p><strong>Your observations:</strong> Which differences are most consistent with your prediction? Which are unexpected? Refer to specific values from the class table.</p>
+<p><strong>Important:</strong> Yoon et al. averaged BOLD time series within individually localized ROIs, computed partial correlations controlling for the remaining ROIs, Fisher-transformed correlations, and averaged within- and between-hemisphere connections. Our approach uses precomputed standard-space seed maps and single target voxels; it does not reproduce those partial correlations. Our table contains values from group-level connectivity maps, not individual participant data. We can compare patterns descriptively, but we cannot establish statistical significance or a formal replication from these values alone.</p>
+<hr />
+<h2 id="6-reflection-questions">6. Reflection Questions</h2>
+<p><strong>1.</strong> Do SPL and SPOC show different patterns of connectivity with the motor cortex representations? How do the results compare with the paper?</p>
+<p><strong>2.</strong> Are the patterns similar for the left and right hemispheres? Is connectivity generally stronger with targets in the same hemisphere as the seed?</p>
+<p><strong>3.</strong> Today we extracted a value from a single voxel near each target coordinate. What might change if we averaged connectivity values within a 5 mm spherical ROI instead? Consider both the benefits and the possibility of overlap between nearby ROIs.</p>
+<p><strong>4.</strong> If a seed shows stronger resting-state connectivity with the hand representation than the foot representation, does this necessarily mean that the seed is more active during hand movement? Explain.</p>
+<p><strong>5.</strong> If our results differ from the paper, what differences in participants, ROI definitions, imaging methods, or analysis might explain this?</p>
+<p><strong>6.</strong> In our previous lab, MELODIC identified networks without specifying a seed region. How does the seed-based approach we used today differ from ICA? When might you prefer one approach over the other?</p>
+<hr />
+<h2 id="lab-submission-evidence-of-completion">Lab Submission: Evidence of Completion</h2>
+<ul>
+<li>Complete your group's assigned cells in the shared class connectivity table.</li>
+<li>Save a screenshot of one of your assigned seed connectivity maps in FSLeyes, with the overlay name, anatomical views, and display scale visible.</li>
+<li>Be prepared to share one finding that supports or challenges a prediction from the paper during the class discussion.</li>
+</ul>
+<p>Submit the screenshot to ICON as directed by your instructor. Complete the remaining activities and reflection questions during lab.</p>
+<hr />
+<h2 id="key-takeaway">Key Takeaway</h2>
+<p><strong>Seed-based functional connectivity starts with an anatomically or functionally defined region and asks which other regions show related BOLD signal fluctuations. ICA starts with the data and identifies shared patterns of fluctuation without requiring a predefined seed.</strong> Both approaches help us study functional brain networks, but the choice of ROI, the definition of connectivity, and the evidence used to interpret a map influence the conclusions we can draw.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
