@@ -15,6 +15,10 @@ nav:
   - Functional MRI Analysis:
       - First-level task analysis: Single-subject_preprocess-task-model.md
       - Group-level task analysis: Group-Analysis.md
+  - Functional Connectivity Analysis:
+      - MELODIC first-level: Single-subject_MELODIC_ICA_lab.md
+      - MELODIC interpretation: Single-subject_MELODIC_ICA_interpretation_lab.md
+      - Seed-based interpretation: Seed_based_functional_connectivity_lab_Yoon2026.md
 
 markdown_extensions:
   - attr_list

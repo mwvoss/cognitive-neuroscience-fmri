@@ -9,6 +9,10 @@
       
       
       
+        <link rel="prev" href="../Group-Analysis/">
+      
+      
+        <link rel="next" href="../Single-subject_MELODIC_ICA_interpretation_lab/">
       
       
         
@@ -19,7 +23,7 @@
     
     
       
-        <title>Download MRI data set - Cognitive Neuroscience fMRI</title>
+        <title>MELODIC first-level - Cognitive Neuroscience fMRI</title>
       
     
     
@@ -59,6 +63,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#lab-part-1-run-single-subject-resting-state-fmri-melodic-ica" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -91,7 +100,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Download MRI data set
+              MELODIC first-level
             
           </span>
         </div>
@@ -563,6 +572,156 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functional Connectivity Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Functional Connectivity Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MELODIC first-level
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Single-subject_MELODIC_ICA_interpretation_lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MELODIC interpretation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Seed_based_functional_connectivity_lab_Yoon2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seed-based interpretation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -580,6 +739,8 @@
   
   
   
+    
+  
   
 </nav>
                   </div>
@@ -596,18 +757,111 @@
 
 
 
-  <h1>Download MRI data set</h1>
-
-<p><strong>Access FastX</strong> through the remote login: <br>
-https://fastx.divms.uiowa.edu:3443/  <br/>
-<br/></p>
-<p><strong>Open terminal and move to your fmriLab folder</strong>:<br/>
-*  open your terminal application 
-*  at the prompt, move to the bids directory in the terminal by typing <code>cd ~/fmriLab/</code>
-*  copy/paste the following to download the data: <code>wget -O flankerData_n4_FA25.tar.gz https://osf.io/gzc2a/download</code>
-*  unpack the download by copy/pasting this in your terminal: <code>tar -zxvf flankerData_n4_FA25.tar.gz</code>
-*  type <code>ls</code> and you should now see you have a new folder named: <code>flankerData_n4</code>
-*  the contents of this folder include four sub-folders for subjects sub-001, sub-002, sub-003, sub-004 <br/></p>
+<h1 id="lab-part-1-run-single-subject-resting-state-fmri-melodic-ica">Lab Part 1: Run Single-Subject Resting-State fMRI — MELODIC ICA</h1>
+<p><strong>By the end of this practical you should be able to:</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> identify the 4D functional NIfTI image that is INPUT to the resting-state analysis</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> set up preprocessing in the MELODIC ICA GUI</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> run a single-subject independent component analysis (ICA) with 20 components</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> open the MELODIC HTML report and recognize a sensorimotor network component</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> understand that ICA identifies patterns of shared BOLD signal variation without specifying task conditions or contrasts</li>
+</ul>
+<p><strong>Open the MELODIC GUI:</strong></p>
+<ul>
+<li>Open a terminal and type <code>fsl</code> to open the FSL menu.</li>
+<li>Click the <code>MELODIC ICA</code> button.</li>
+</ul>
+<p><strong>Data tab in MELODIC GUI:</strong></p>
+<ul>
+<li>On the <code>Data</code> tab, click <code>Select 4D data</code> and select our demo functional NIfTI file. Click <code>OK</code>.</li>
+</ul>
+<p><img alt="Select 4D functional data" src="../images/0_melodic_select4D.png" /></p>
+<ul>
+<li>Set the <code>Output directory</code> to the <code>func</code> directory and name the output folder <code>melodic_c20</code>.</li>
+<li>Set <code>Delete volumes</code> to <code>5</code>.</li>
+<li>Set <code>High pass filter cutoff (s)</code> to <code>120</code>.</li>
+</ul>
+<p>Your <code>Data</code> tab should look like:</p>
+<p><img alt="MELODIC Data tab" src="../images/1_melodic_DataTab.png" /></p>
+<p><strong>Pre-stats tab in MELODIC GUI:</strong></p>
+<ul>
+<li>Keep motion correction on.</li>
+<li>Set slice timing to <code>Regular Up</code>.</li>
+<li>Set spatial smoothing to <code>6 mm</code>.</li>
+<li>Leave other settings at their defaults.</li>
+</ul>
+<p>Your <code>Pre-stats</code> tab should look like:</p>
+<p><img alt="MELODIC Pre-stats tab" src="../images/2_melodic_preStats.png" /></p>
+<p><strong>Registration tab in MELODIC GUI:</strong></p>
+<ul>
+<li>Ensure <code>Main structural image</code> is <strong>OFF</strong>.</li>
+<li>We will <strong>not</strong> do registration for this single-subject analysis.</li>
+</ul>
+<p>Your <code>Registration</code> tab should look like:</p>
+<p><img alt="MELODIC Registration tab" src="../images/3_melodic_Reg.png" /></p>
+<p><strong>Stats tab in MELODIC GUI:</strong></p>
+<ul>
+<li>Unselect <code>Automatic dimensionality estimation</code>.</li>
+<li>Set <code>Output components</code> to <code>20</code>.</li>
+</ul>
+<p>Your <code>Stats</code> tab should look like:</p>
+<p><img alt="MELODIC Stats tab" src="../images/4_melodic_Stats.png" /></p>
+<p><strong>Post-stats tab in MELODIC GUI:</strong></p>
+<ul>
+<li>Leave the <code>Post-stats</code> settings at their defaults.</li>
+</ul>
+<p><strong>Run the analysis:</strong></p>
+<ul>
+<li>Click <code>Go</code>.</li>
+<li>Wait for MELODIC to finish. The results will be saved in your <code>melodic_c20</code> output directory.</li>
+<li>Open the MELODIC HTML report from the output directory (look for <code>report/index.html</code> in the MELODIC results).</li>
+</ul>
+<hr />
+<h1 id="lab-part-2-single-subject-melodic-ica-explore-your-results">Lab Part 2: Single-Subject MELODIC ICA — Explore Your Results</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>After completing your single-subject MELODIC analysis, you will:</p>
+<ol>
+<li><strong>Find the components:</strong> Navigate the HTML report to inspect the spatial maps produced by ICA.</li>
+<li><strong>Recognize a network:</strong> Identify a component whose spatial pattern resembles the sensorimotor network that you learned about in lecture (e.g., Biswal et al., 1995 result).</li>
+<li><strong>Interpret the result:</strong> Explain why this component is a plausible functional brain network, rather than a task activation map.</li>
+</ol>
+<h2 id="instructions">Instructions</h2>
+<p>Open the HTML report generated by your MELODIC analysis. The report contains results for the 20 independent components. Each component has a spatial map and plots describing its time course and frequency content.</p>
+<h2 id="1-find-the-sensorimotor-network">1. Find the Sensorimotor Network</h2>
+<p><strong>Question: Which component shows a spatial pattern consistent with the sensorimotor network?</strong></p>
+<h3 id="checklist">Checklist</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Browse the component maps in the MELODIC HTML report.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Find a component involving the precentral and/or postcentral gyri, near the central sulcus.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Look for a plausible sensorimotor pattern, often involving regions in both hemispheres.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> The component timeseries should be predominantly low frequency.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Record your component number and compare with table-mates</li>
+</ul>
+<p><strong>Your observations:</strong> How does the map look similar and different to the Biswal et al., 1995 map we saw in lecture.</p>
+<hr />
+<h2 id="2-understand-what-melodic-produced">2. Understand What MELODIC Produced</h2>
+<p><strong>Question: How is this result different from a task-based fMRI activation map?</strong></p>
+<ul>
+<li>MELODIC uses independent component analysis to separate the fMRI data into components with spatial patterns and associated time courses.</li>
+<li>Unlike our task-based FEAT analysis, we did <strong>not</strong> specify task events, explanatory variables, or contrasts.</li>
+<li>The spatial map shows the expression of an ICA component, <strong>not</strong> activation relative to a task baseline.</li>
+</ul>
+<p><strong>Reflection:</strong> In one or two sentences, explain how a network can be identified without presenting an experimental task.</p>
+<hr />
+<h2 id="lab-submission-evidence-of-completion">Lab Submission: Evidence of Completion</h2>
+<p>Submit <strong>two items</strong> to the lab assignment on ICON:</p>
+<ol>
+<li><strong>MELODIC Log:</strong> Print a PDF of your Log screen from the MELODIC output. This shows us that you ran melodic successfully.</li>
+<li><strong>Sensorimotor network:</strong> Print and save as a <strong>PDF</strong> the component page from your completed MELODIC HTML report that you identify as the sensorimotor network. Make sure the spatial map and component number are visible. The TA will check that your analysis produced interpretable ICA output and that your identification is anatomically plausible.</li>
+</ol>
+<hr />
+<h2 id="before-next-class">Before Next Class</h2>
+<ul>
+<li>Keep your <code>melodic_c20</code> output directory and HTML report available.</li>
+<li>In our next lab, we will use the <strong>same HTML report</strong> to identify additional resting-state networks (default mode, frontoparietal control, and visual) and compare plausible neural components with likely noise components using their spatial maps, time courses, and power spectra.</li>
+</ul>
+<h2 id="key-takeaway">Key Takeaway</h2>
+<p><strong>Resting-state ICA can reveal spatially distributed patterns of BOLD signal variation without an explicit task model.</strong> Recognizing these patterns is the first step toward interpreting the brain's intrinsic functional organization.</p>
 
 
 

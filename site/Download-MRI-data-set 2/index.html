@@ -9,10 +9,6 @@
       
       
       
-        <link rel="prev" href="../View-structural-and-functional-MR-images-with-FSLeyes/">
-      
-      
-        <link rel="next" href="../Single-subject_preprocess-task-model/">
       
       
         
@@ -23,7 +19,7 @@
     
     
       
-        <title>Skull stripping - Cognitive Neuroscience fMRI</title>
+        <title>Download MRI data set - Cognitive Neuroscience fMRI</title>
       
     
     
@@ -95,7 +91,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Skull stripping
+              Download MRI data set
             
           </span>
         </div>
@@ -379,20 +375,18 @@
       
   
   
-    
   
   
-  
     
     
     
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
@@ -413,7 +407,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
@@ -428,17 +422,10 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../Skull-Strip-the-T1-anatomical-image/" class="md-nav__link">
         
   
   
@@ -454,7 +441,6 @@
   
 
       </a>
-      
     </li>
   
 
@@ -577,6 +563,144 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functional Connectivity Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Functional Connectivity Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Single-subject_MELODIC_ICA_lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MELODIC first-level
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Single-subject_MELODIC_ICA_interpretation_lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MELODIC interpretation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Seed_based_functional_connectivity_lab_Yoon2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seed-based interpretation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -610,73 +734,18 @@
 
 
 
-  <h1>Skull stripping</h1>
+  <h1>Download MRI data set</h1>
 
-<p><strong>By the end of this practical you should be able to complete preprocessing on your data with the following steps:</strong></p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Use FSL's <a href="https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET/UserGuide">BET</a> tool to remove the skull from a T1 image</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Use FSLeyes to check the output of <code>BET</code></li>
-</ul>
-<p><strong>Access FastX</strong> through the remote login:</p>
-<p>https://fastx.divms.uiowa.edu:3443/</p>
-<p><strong>In the terminal, move to the folder where our downloaded data is:</strong></p>
-<ul>
-<li>At the terminal prompt, type <code>cd fmriLab</code></li>
-<li>Type <code>ls</code> and you should see the data you downloaded as a folder named <code>courseData_FA26</code></li>
-</ul>
-<p><strong>Using FSL's Brain Extraction Tool (BET) to skull-strip:</strong></p>
-<ul>
-<li>At the prompt, type <code>fsl</code></li>
-<li>Click the <strong>BET brain extraction</strong> button on the FSL menu</li>
-<li>We will use <code>BET</code> to do a brain extraction on the our demo participant</li>
-<li>Set up <code>BET</code> with default options:<ul>
-<li>Click the yellow folder to select your T1 image with skull as your <strong>Input Image</strong></li>
-<li>FSL will automatically fill in the <strong>Output Image</strong> with the same filename as your T1 and <code>_brain</code> at the end</li>
-<li>Expand <strong>Advanced Options</strong><ul>
-<li>Select <strong>Output binary brain mask image</strong></li>
-</ul>
-</li>
-<li>Select <strong>Go</strong> to run <code>BET</code></li>
-<li>In the terminal you will see text appear, that text shows how the GUI selections are translated into bash syntax for the fsl software to run the command </li>
-<li><code>Finished</code> will appear in the terminal when BET is done</li>
-</ul>
-</li>
-</ul>
-<p>Example of what your menu options should look like for these default settings: 
-<img alt="BET default" src="../images/bet_demo-default.png" /></p>
-<p><strong>Checking BET:</strong></p>
-<ul>
-<li>Use the GUI menu to open your T1 with skull and brain mask in FSLeyes</li>
-<li>Move the mask image to be the top layer in your <code>Overlay list</code></li>
-<li>Change the color of the mask to yellow by selecting the <code>Red-Yellow</code> color scheme</li>
-<li>Use the <strong>Opacity</strong> slider to make the mask semi-transparent so you can see the brain image in the background</li>
-<li>Use this checklist:<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Top of the brain:</strong> Does the mask cover the brain without missing sections OR spilling into the eyes or skull?</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Bottom of the brain:</strong> Does the mask "hug" the brainstem without spilling into the throat?</li>
-</ul>
-</li>
-</ul>
-<p><strong>Modifying BET settings:</strong></p>
-<ul>
-<li>Open or return to the BET GUI</li>
-<li>An advanced option that often helps: use the dropdown menu to select <strong>Robust brain centre estimation</strong></li>
-<li>If your mask was too small or too large at the top of the brain, change the <strong>Fractional intensity threshold</strong></li>
-<li>If your mask was too small or too large at either the top or bottom of the brain, change the <strong>Threshold gradient</strong></li>
-</ul>
-<p>Example of what your menu options look like with modified settings for Robust BET and modified f and g setting, naming the file output to document f and g settings:
-<img alt="BET mod" src="../images/bet_demo-mod.png" /></p>
-<ul>
-<li>Work in small groups to change your <code>-f</code> and <code>-g</code> options to produce different outputs, explore a range of options to learn! You won't break anything, promise.</li>
-<li>Take turns showing each other what happens when these parameters are modified and decide what you think would be a sweet spot of good settings for this image, and why.</li>
-<li>Use your collective knowledge to setting on a good combination of -f and -g parameters to arrive at a good BET result. </li>
-</ul>
-<p><strong>Lab 2 assignment</strong></p>
-<p>Take two screenshots that demonstrate poor and good BET output</p>
-<pre><code>1. Take a screenshot of your poor BET on the T1, with a yellow, reduced opacity mask. Show a view in fsleyes that demonstrates poor brain extraction. 
-2. Save your screenshot as `poor_bet.png`
-3. Take a screenshot of your good BET on the T1, with a yellow, reduced opacity mask. Show the SAME view as shown for your poor result. Use the cursor settings and/or toggling on/off layers to help you show the same slices for both masks.
-4. Save your screenshot as `good_bet.png`
-</code></pre>
+<p><strong>Access FastX</strong> through the remote login: <br>
+https://fastx.divms.uiowa.edu:3443/  <br/>
+<br/></p>
+<p><strong>Open terminal and move to your fmriLab folder</strong>:<br/>
+*  open your terminal application 
+*  at the prompt, move to the bids directory in the terminal by typing <code>cd ~/fmriLab/</code>
+*  copy/paste the following to download the data: <code>wget -O flankerData_n4_FA25.tar.gz https://osf.io/gzc2a/download</code>
+*  unpack the download by copy/pasting this in your terminal: <code>tar -zxvf flankerData_n4_FA25.tar.gz</code>
+*  type <code>ls</code> and you should now see you have a new folder named: <code>flankerData_n4</code>
+*  the contents of this folder include four sub-folders for subjects sub-001, sub-002, sub-003, sub-004 <br/></p>
 
 
 

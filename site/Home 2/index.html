@@ -9,10 +9,6 @@
       
       
       
-        <link rel="prev" href="..">
-      
-      
-        <link rel="next" href="../View-structural-and-functional-MR-images-with-FSLeyes/">
       
       
         
@@ -23,7 +19,7 @@
     
     
       
-        <title>Set up FSL in FastX - Cognitive Neuroscience fMRI</title>
+        <title>Home - Cognitive Neuroscience fMRI</title>
       
     
     
@@ -95,7 +91,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Set up FSL in FastX
+              Home
             
           </span>
         </div>
@@ -215,20 +211,18 @@
       
   
   
-    
   
   
-  
     
     
     
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
           <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
@@ -249,7 +243,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -264,17 +258,10 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../Set-up-FSL-in-fastx/" class="md-nav__link">
         
   
   
@@ -290,7 +277,6 @@
   
 
       </a>
-      
     </li>
   
 
@@ -577,6 +563,144 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functional Connectivity Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Functional Connectivity Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Single-subject_MELODIC_ICA_lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MELODIC first-level
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Single-subject_MELODIC_ICA_interpretation_lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MELODIC interpretation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Seed_based_functional_connectivity_lab_Yoon2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seed-based interpretation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -610,39 +734,9 @@
 
 
 
-  <h1>Set up FSL in FastX</h1>
+  <h1>Home</h1>
 
-<p>This page shows you how to setup your fastx linux environment to have access to the FSL program.</p>
-<p><strong>Access FastX</strong> through the remote login link below: <br>
-https://fastx.divms.uiowa.edu:3443/</p>
-<p><br>
-<br></p>
-<p><strong>Accessing FSL</strong> <br>
-The program we'll use for viewing and analyzing MRI data is called <a href="https://fsl.fmrib.ox.ac.uk/fsl/fslwiki">FSL</a>. The program is installed for you already, but you each need to add "instructions" for the terminal to find it from your home account. These instructions are in a <code>.bashrc</code> file. </p>
-<p>How to modify your <code>.bashrc</code> file to access FSL</p>
-<ul>
-<li>Click on the terminal icon in your fastx desktop</li>
-<li>If unsure what this looks like, hover over the icons in the top left of the screen with your cursor and click on the <code>MATE terminal</code> icon</li>
-<li>At the prompt type <code>gedit .bashrc</code></li>
-<li>We've just opened the <code>.bashrc</code> file with the text editor program <code>gedit</code></li>
-<li>
-<p>Add the following lines to your <code>.bashrc</code> file (copy/paste encouraged)
-<div class="highlight"><pre><span></span><code>export FSLDIR=/opt/fsl
-export PATH=${FSLDIR}/bin:\
-${PATH}
-export LD_LIBRARY_PATH=/opt/fsl/extralibs
-. ${FSLDIR}/etc/fslconf/fsl.sh
-</code></pre></div></p>
-</li>
-<li>
-<p>Click <code>Save</code></p>
-</li>
-<li>In the terminal type <code>source .bashrc</code></li>
-<li><strong>Did it work?</strong></li>
-<li>In the terminal type <code>fsl</code></li>
-<li>You should see a gray menu box pop up</li>
-</ul>
-<p><br></p>
+<p>Welcome to the PSY4025_FA25 wiki!</p>
 
 
 
