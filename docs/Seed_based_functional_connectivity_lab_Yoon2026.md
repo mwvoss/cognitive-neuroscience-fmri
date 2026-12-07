@@ -23,7 +23,7 @@
 | 3 | All four seeds | Bilateral foot | 8 |
 | 4 | All four seeds | Bilateral hand | 8 |
 
-Each group extracts eight values. Groups 1 and 2 will also lead the whole-brain map comparison; Groups 3 and 4 will lead the somatotopic extensions. 
+Each group extracts eight values. The process is explained below.
 
 ---
 
